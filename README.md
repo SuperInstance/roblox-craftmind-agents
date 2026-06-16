@@ -1,49 +1,104 @@
-# 🤖 Roblox Craftmind Agents
-## Core Lua Framework for Self-Improving Roblox Agents
+# 🚀 Roblox Craftmind Agents (v2.0 ADVANCED)
+**Author: SuperInstance Fleet Team**
+**GitHub: https://github.com/SuperInstance/roblox-craftmind-agents**
 
-### What is this?
-A production-ready Lua framework for building Roblox agents that:
-1.  Refine repeat-task algorithms instead of acting step-by-step (inspired by zmud/tinTin classic autoplay systems)
-2.  Use t-minus-event synchronized simulation for pre-execution validation
-3.  Automatically optimize token usage and improve over time
-4.  Fully integrate with the SuperInstance fleet stack
+## 🎯 Core Purpose
+Production-grade, self-improving Lua agent framework for Roblox with:
+- **Voice-controlled foreman integration** (STT/TTS for bidirectional voice commands)
+- **On-the-fly asset generation** (custom skins, sound effects, and game assets via GPU)
+- **Token-optimized self-improvement loops** (auto-prune unused code, cache frequent workflows)
+- **Full SuperInstance Fleet integration** (Loom orchestration, vector index, GPU simulation)
 
-### Key Features
-✅ **Self-Improving Loop**: Automatically refines task plans using simulation results
-✅ **Token Budget Optimization**: Throttles execution to stay within allocated token limits
-✅ **Fleet Vector Integration**: Pulls optimized task patterns from the SuperInstance fleet vector index
-✅ **GPU Accelerated Simulation**: Uses RTX 4050 Monte Carlo pre-execution validation
-✅ **Loom Orchestration Sync**: Works with your existing Loom fleet orchestration layer
+---
+## ✨ New Advanced Features
 
-### Quick Start
+### 1. 🎤 Foreman STT/TTS Control
+Full bidirectional voice integration:
+- Real-time speech-to-text command listening from your foreman agent
+- Text-to-speech status updates sent back to your foreman
+- Native voice command handling for fleet sync, asset generation, and task control
+
+### 2. 🎨 On-the-Fly Asset Generation
+Auto-generate custom game assets in real-time:
+- GPU accelerated texture/skin generation via your local RTX 4050 cluster
+- Auto-generated sound effects and game assets
+- Replicated cache for fast asset reuse across all agents
+- Fallback assets for offline use
+
+### 3. 🧠 Optimized Self-Improvement Loop
+Advanced token-saving logic:
+- Auto-prune expired cache entries to reduce memory usage
+- Auto-remove redundant task steps to cut token costs
+- Auto-cap workflow token usage to stay within your budget
+- Fleet vector index integration for persistent plan caching
+
+### 4. 🔗 Full SuperInstance Fleet Integration
+Seamless connection to your existing stack:
+- Loom orchestration layer for fleet-wide task sync
+- SuperInstance fleet vector index for semantic plan search
+- RTX 4050 GPU accelerated pre-execution simulation
+- Agent caching layer for low-latency state updates
+
+---
+## 🚀 Quick Start
+
+### Basic Installation
 ```lua
-local CraftmindAgent = require(script.CraftmindAgent)
+local CraftmindAgent = require(script.Parent.init)
 
+-- Initialize agent with voice control and asset generation
 local agent = CraftmindAgent.new({
-    agentId = "roblox-farmer-agent-001",
-    targetTask = "Automate wheat farming in Roblox Skyblock",
-    tokenBudget = 5000
+    agentId = "my-roblox-agent-1",
+    targetTask = "Build a desert village with 10 houses",
+    foremanVoice = true,
+    tokenBudget = 10000
 })
 
+-- Start agent and voice listening	ag: agent:startListening()
 agent:runTaskLoop()
 ```
 
-### Integration
-Fully compatible with:
-- Roblox Studio
-- SuperInstance Craftmind upgrade pipeline
-- Loom orchestration layer
-- Fleet vector index
-- RTX 4050 GPU simulation services
-
-### Repository Structure
-```
-/root/
-├── init.lua          # Core agent framework
-├── README.md         # This documentation
-├── examples/         # Sample Roblox agent scripts
-└── modules/          # Reusable utility modules
+### Advanced Configuration
+```lua
+local agent = CraftmindAgent.new({
+    agentId = "my-custom-agent",
+    targetTask = "Automate farm harvesting",
+    foremanVoice = true,
+    tokenBudget = 5000,
+    maxSimulationTrials = 10000,
+    vectorIndex = "https://fleet-vector-api.casey-digennaro.workers.dev",
+    loomOrchestrator = "wss://loom-orchestrator.casey-digennaro.workers.dev",
+    gpuSimService = "http://localhost:8080",
+    assetGenService = "http://localhost:8081"
+})
 ```
 
 ---
-*Built by the SuperInstance Fleet Team for automated Roblox game development*
+## 📡 Command Line API
+
+### Voice Commands
+You can control your agents entirely via voice:
+- `"Sync fleet"`: Sync with Loom orchestration layer
+- `"Generate assets"`: Generate new game assets
+- `"Stop all tasks"`: Halt all running agent tasks
+- Any natural language task: `"Build a medieval castle"`
+
+### Core Methods
+- `agent:runTaskLoop()`: Start the agent's self-improving task loop
+- `agent:stopAllTasks()`: Halt all running tasks and stop voice listening
+- `agent:startListening()`: Start listening for foreman voice commands
+- `agent:stopListening()`: Stop listening for voice commands
+- `agent:sendForemanTTS(text)`: Send a text-to-speech message to the foreman
+
+---
+## 📊 Fleet Integration
+
+All agent data is automatically synced to your SuperInstance fleet:
+- Task plans are cached in the fleet vector index for fast reuse
+- Simulation results are sent to your RTX 4050 GPU cluster for validation
+- Agent state is synced with the Loom orchestration layer for cross-agent coordination
+
+---
+## 📝 Changelog
+**v2.0.0 (2026-06-16)**: Added STT/TTS foreman control, on-the-fly asset generation, optimized self-improvement loops, full fleet integration
+**v1.0.0 (2026-06-16)**: Initial core agent framework
