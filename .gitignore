@@ -1,3 +1,13 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Environment files
+.env
+*.env
+
+# Roblox Studio
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
